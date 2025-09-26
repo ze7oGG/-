@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проверка строки</title>
+    <link rel="stylesheet" href="js5.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Проверка первой буквы</h1>
+        <input type="text" id="inputString" placeholder="Введите строку">
+        <button id="checkButton">Проверить</button>
+        <div id="result"></div>
+    </div>
+    
+    <script>
+        document.getElementById('checkButton').addEventListener('click', () => {
+    const inputString = document.getElementById('inputString').value;
+ 
+    const checkObject = {
+        inputString: inputString,
+        isStartsWithA: function() {
+            return this.inputString.charAt(0) === 'а';
+        }
+    };
+
+    const resultDiv = document.getElementById('result');
+    
+    resultDiv.textContent = checkObject.isStartsWithA();
+});
+
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Преобразование объекта в список пар</title>
+    <link rel="stylesheet" href="js11.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Преобразование объекта в список пар</h1>
+        <button id="convertButton">Преобразовать объект</button>
+        <ul id="keyValueList"></ul>
+    </div>
+    
+    <script>
+        const obj = {
+    name: "Алексей",
+    age: 30,
+    city: "Москва"
+};
+
+const keyValueList = document.getElementById('keyValueList');
+const convertButton = document.getElementById('convertButton');
+
+function convertObjectToArray(obj) {
+    return Object.entries(obj);
+}
+
+function displayKeyValuePairs() {
+    keyValueList.innerHTML = '';
+    const pairs = convertObjectToArray(obj);
+    pairs.forEach(([key, value]) => {
+        const li = document.createElement('li');
+        li.textContent = `${key}: ${value}`;
+        keyValueList.appendChild(li);
+    });
+}
+
+convertButton.addEventListener('click', displayKeyValuePairs);
+
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задача 15</title>
+    <link rel="stylesheet" href="js15.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Перемножение свойств объектов</h1>
+        <input type="text" id="multiplyInput" placeholder="Введите число">
+        <button onclick="multiplyProperties()">Проверить</button>
+        <p id="multiplyResult"></p>
+    </div>
+    
+    <script>
+        const obj = { a: 10, b: 20, c: 30 };
+
+function multiplyProperties() {
+    const input = parseInt(document.getElementById('multiplyInput').value);
+    const result = Object.values(obj).filter(v => typeof v === 'number').reduce((acc, val) => acc * val, 1);
+    document.getElementById('multiplyResult').textContent = result === input ? "Равно" : "Не равно";
+}
+
+    </script>
+    
+</body>
+</html>

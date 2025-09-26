@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статус читателей</title>
+    <link rel="stylesheet" href="js9.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Статус читателей</h1>
+        <div id="readerStatus"></div>
+    </div>
+
+    <script>
+const readers = [
+    {
+        name: "Алексей",
+        bookTitle: "Война и мир",
+        author: "Лев Толстой",
+        status: "Читает"
+    },
+    {
+        name: "Мария",
+        bookTitle: "1984",
+        author: "Джордж Оруэлл",
+        status: "Завершил"
+    },
+    {
+        name: "Иван",
+        bookTitle: "Мастер и Маргарита",
+        author: "Михаил Булгаков",
+        status: "Читает"
+    },
+    {
+        name: "Екатерина",
+        bookTitle: "Убить пересмешника",
+        author: "Харпер Ли",
+        status: "Не начинал"
+    }
+];
+
+const readerStatusDiv = document.getElementById('readerStatus');
+
+function displayReaderStatus() {
+    readers.forEach(reader => {
+        const readerDiv = document.createElement('div');
+        readerDiv.classList.add('reader');
+        
+        readerDiv.innerHTML = 
+            `<span class="book-title">${reader.bookTitle}</span> 
+            (Автор: ${reader.author}) - 
+            <span class="status">${reader.status}</span> 
+            <br>Читатель: ${reader.name}`
+        ;
+        
+        readerStatusDiv.appendChild(readerDiv);
+    });
+}
+
+displayReaderStatus();
+
+    </script>
+    
+</body>
+</html>

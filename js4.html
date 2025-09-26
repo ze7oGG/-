@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Слон в шахматах</title>
+    <link rel="stylesheet" href="js4.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Проверка удара слона</h1>
+        <div class="input-group">
+            <label for="bishopRow">Координаты слона (строка):</label>
+            <input type="number" id="bishopRow" min="1" max="8">
+        </div>
+        <div class="input-group">
+            <label for="bishopCol">Координаты слона (столбец):</label>
+            <input type="number" id="bishopCol" min="1" max="8">
+        </div>
+        <div class="input-group">
+            <label for="targetRow">Координаты фигуры (строка):</label>
+            <input type="number" id="targetRow" min="1" max="8">
+        </div>
+        <div class="input-group">
+            <label for="targetCol">Координаты фигуры (столбец):</label>
+            <input type="number" id="targetCol" min="1" max="8">
+        </div>
+        <button id="checkButton">Проверить удар</button>
+        <div id="result"></div>
+    </div>
+    
+    <script>
+        document.getElementById('checkButton').addEventListener('click', () => {
+    const bishopRow = parseInt(document.getElementById('bishopRow').value);
+    const bishopCol = parseInt(document.getElementById('bishopCol').value);
+    const targetRow = parseInt(document.getElementById('targetRow').value);
+    const targetCol = parseInt(document.getElementById('targetCol').value);
+
+    const bishop = { row: bishopRow, col: bishopCol };
+    const target = { row: targetRow, col: targetCol };
+
+    const resultDiv = document.getElementById('result');
+    
+    if (isBishopAttacking(bishop, target)) {
+        resultDiv.textContent = 'Слон бьет фигуру!';
+    } else {
+        resultDiv.textContent = 'Слон не бьет фигуру.';
+    }
+});
+
+function isBishopAttacking(bishop, target) {
+    return Math.abs(bishop.row - target.row) === Math.abs(bishop.col - target.col);
+}
+
+    </script>
+    
+</body>
+</html>

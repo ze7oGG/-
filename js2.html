@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проверка удара ладьей</title>
+    <link rel="stylesheet" href="js2.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Проверка удара ладьей</h1>
+        
+        <label for="rookRow">Введите номер строки ладьи:</label>
+        <input type="number" id="rookRow" placeholder="1-8" min="1" max="8">
+        
+        <label for="rookCol">Введите номер столбца ладьи:</label>
+        <input type="number" id="rookCol" placeholder="1-8" min="1" max="8">
+        
+        <label for="pieceRow">Введите номер строки фигуры:</label>
+        <input type="number" id="pieceRow" placeholder="1-8" min="1" max="8">
+        
+        <label for="pieceCol">Введите номер столбца фигуры:</label>
+        <input type="number" id="pieceCol" placeholder="1-8" min="1" max="8">
+
+        <button id="checkButton">Проверить</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        class Rook {
+    constructor(row, col) {
+        this.row = row;
+        this.col = col;
+    }
+
+    canAttack(piece) {
+        return this.row === piece.row || this.col === piece.col;
+    }
+}
+
+class Piece {
+    constructor(row, col) {
+        this.row = row;
+        this.col = col;
+    }
+}
+
+document.getElementById('checkButton').addEventListener('click', function() {
+    const rookRow = parseInt(document.getElementById('rookRow').value);
+    const rookCol = parseInt(document.getElementById('rookCol').value);
+    const pieceRow = parseInt(document.getElementById('pieceRow').value);
+    const pieceCol = parseInt(document.getElementById('pieceCol').value);
+
+    if (isNaN(rookRow) || isNaN(rookCol) || isNaN(pieceRow) || isNaN(pieceCol)) {
+        document.getElementById('result').innerText = 'Пожалуйста, введите корректные координаты.';
+        return;
+    }
+
+    const rook = new Rook(rookRow, rookCol);
+    const piece = new Piece(pieceRow, pieceCol);
+
+    if (rook.canAttack(piece)) {
+        document.getElementById('result').innerText = `Ладья бьет фигуру!`;
+    } else {
+        document.getElementById('result').innerText = `Ладья не бьет фигуру.`;
+    }
+});
+
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Города</title>
+    <link rel="stylesheet" href="js13.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Описание городов</h1>
+        <button id="city1Button">Город 1</button>
+        <button id="city2Button">Город 2</button>
+        <p id="description"></p>
+    </div>
+    
+    <script>
+        const city1 = {
+    name: "Москва",
+    population: "12.5 млн",
+    description() {
+        return `${this.name} - столица России с населением ${this.population}.`;
+    }
+};
+
+const city2 = {
+    name: "Санкт-Петербург",
+    population: "5.4 млн",
+    description() {
+        return `${this.name} - культурная столица России с населением ${this.population}.`;
+    }
+};
+
+document.getElementById('city1Button').addEventListener('click', () => {
+    document.getElementById('description').textContent = city1.description();
+});
+
+document.getElementById('city2Button').addEventListener('click', () => {
+    document.getElementById('description').textContent = city2.description();
+});
+
+    </script>
+    
+</body>
+</html>

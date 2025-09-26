@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="js19.css">
+    <title>День недели</title>
+</head>
+<body>
+    <h1>Преобразование номера дня недели</h1>
+    <input type="number" id="dayNumber" placeholder="Введите номер дня (1-7)" />
+    <button id="convert">Преобразовать</button>
+    <div id="result"></div>
+    
+    <script>
+        document.getElementById('convert').onclick = function() {
+    const dayNumber = parseInt(document.getElementById('dayNumber').value);
+    const daysOfWeek = {
+        1: 'Понедельник',
+        2: 'Вторник',
+        3: 'Среда',
+        4: 'Четверг',
+        5: 'Пятница',
+        6: 'Суббота',
+        7: 'Воскресенье'
+    };
+    const result = daysOfWeek[dayNumber] || 'Ошибка: введите число от 1 до 7';
+    document.getElementById('result').innerText = result;
+};
+
+    </script>
+    
+</body>
+</html>

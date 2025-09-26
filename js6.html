@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Случайное свойство автомобиля</title>
+    <link rel="stylesheet" href="js6.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Свойства автомобиля</h1>
+        <button id="randomPropertyButton">Получить случайное свойство</button>
+        <div id="propertyResult"></div>
+    </div>
+    
+    <script>
+const car = {
+    brand: "Toyota",
+    model: "Camry",
+    year: 2022,
+    color: "синий",
+    engine: "2.5L",
+};
+
+const button = document.getElementById('randomPropertyButton');
+const resultDiv = document.getElementById('propertyResult');
+
+function getRandomProperty() {
+    const properties = Object.keys(car); 
+    const randomIndex = Math.floor(Math.random() * properties.length); 
+    const randomProperty = properties[randomIndex]; 
+    return `${randomProperty}: ${car[randomProperty]}`; 
+}
+
+button.addEventListener('click', () => {
+    const randomProperty = getRandomProperty(); 
+    resultDiv.textContent = randomProperty;
+});
+
+    </script>
+    
+</body>
+</html>

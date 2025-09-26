@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проверка свойств объекта</title>
+    <link rel="stylesheet" href="js12.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Проверка свойств объекта</h1>
+        <input type="text" id="propertyInput" placeholder="Введите свойство">
+        <button id="checkButton">Проверить</button>
+        <p id="result"></p>
+    </div>
+    
+    <script>
+        const obj = {
+    name: "Алексей",
+    age: 30,
+    city: "Москва"
+};
+
+const propertyInput = document.getElementById('propertyInput');
+const checkButton = document.getElementById('checkButton');
+const result = document.getElementById('result');
+
+function checkProperty() {
+    const property = propertyInput.value;
+    result.textContent = obj.hasOwnProperty(property) ? "Свойство существует" : "Свойство не существует";
+}
+
+checkButton.addEventListener('click', checkProperty);
+
+    </script>
+    
+</body>
+</html>

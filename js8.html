@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генерация массива объектов</title>
+    <link rel="stylesheet" href="js8.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Генерация массива объектов</h1>
+        <button id="generateButton">Сгенерировать пользователей</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+function getRandomName() {
+    const names = ["Алексей", "Мария", "Иван", "Екатерина", "Дмитрий", "Анна"];
+    return names[Math.floor(Math.random() * names.length)];
+}
+
+function getRandomAge() {
+    return Math.floor(Math.random() * 50) + 18; 
+}
+
+function generateUsers(num) {
+    const users = [];
+    for (let i = 0; i < num; i++) {
+        users.push({
+            name: getRandomName(),
+            age: getRandomAge()
+        });
+    }
+    return users;
+}
+
+const button = document.getElementById('generateButton');
+const resultDiv = document.getElementById('result');
+
+button.addEventListener('click', () => {
+    const users = generateUsers(5); 
+    resultDiv.innerHTML = ''; 
+
+    users.forEach(user => {
+        const userDiv = document.createElement('div');
+        userDiv.textContent = `Имя: ${user.name}, Возраст: ${user.age}`;
+        resultDiv.appendChild(userDiv);
+    });
+});
+
+    </script>
+    
+</body>
+</html>

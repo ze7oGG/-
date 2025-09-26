@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задача 5</title>
+</head>
+<body>
+    <h1>Задача 5 (Return)</h1>
+    <script>
+        function remainingPercentageWithParams(firstPart, secondPart) {
+    const totalDistancePercentage = 100;
+    const secondPartPercentage = firstPart + (secondPart / (totalDistancePercentage - firstPart) * totalDistancePercentage);
+    
+    return totalDistancePercentage - secondPartPercentage;
+}
+console.log(remainingPercentageWithParams(40, 30));
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="js22.css">
+    <title>Наименьшее строковое свойство</title>
+</head>
+<body>
+    <h1>Наименьшее строковое свойство в объекте</h1>
+    <button id="findSmallest">Найти</button>
+    <div id="result"></div>
+    
+    <script>
+        const obj = {
+    name: "Никита",
+    age: 18,
+    city: "New-York",
+    country: "United States of America"
+};
+
+document.getElementById('findSmallest').onclick = function() {
+    let smallest = Object.keys(obj).reduce((a, b) => 
+        typeof obj[a] === 'string' && typeof obj[b] === 'string' && obj[a].length < obj[b].length ? a : b
+    );
+    document.getElementById('result').innerText = `Наименьшее строковое свойство: ${smallest} (${obj[smallest]})`;
+};
+
+    </script>
+    
+</body>
+</html>

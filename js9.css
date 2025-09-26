@@ -1,0 +1,36 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+}
+
+.reader {
+    border-bottom: 1px solid #ccc;
+    padding: 10px 0;
+}
+
+.reader:last-child {
+    border-bottom: none;
+}
+
+.book-title {
+    font-weight: bold;
+}
+
+.status {
+    color: green;
+}

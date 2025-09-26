@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Студенты</title>
+    <link rel="stylesheet" href="js3.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Список студентов с успеваемостью выше 4.0</h1>
+        <button id="showStudents">Показать студентов</button>
+        <div id="result"></div>
+    </div>
+    
+    <script>
+        const students = [
+    { surname: "Иванов И.И.", group: "101", averageScore: 4.5 },
+    { surname: "Петров П.П.", group: "102", averageScore: 4.0 },
+    { surname: "Сидоров С.С.", group: "103", averageScore: 4.2 },
+    { surname: "Кузнецова А.А.", group: "104", averageScore: 3.5 }
+];
+
+document.getElementById('showStudents').addEventListener('click', () => {
+    const resultDiv = document.getElementById('result');
+    resultDiv.innerHTML = '';
+
+    const filteredStudents = students.filter(student => student.averageScore > 4.0);
+
+    if (filteredStudents.length === 0) {
+        resultDiv.innerHTML = '<p>Нет студентов с успеваемостью выше 4.0.</p>';
+    } else {
+        filteredStudents.forEach(student => {
+            const studentInfo = document.createElement('p');
+            studentInfo.textContent = `${student.surname}, Группа: ${student.group}`;
+            resultDiv.appendChild(studentInfo);
+        });
+    }
+});
+
+    </script>
+    
+</body>
+</html>

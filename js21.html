@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="js21.css">
+    <title>Определение части координатной плоскости</title>
+</head>
+<body>
+    <h1>Определить часть координатной плоскости</h1>
+    <button id="checkQuadrant">Проверить</button>
+    <div id="result"></div>
+    
+    <script>
+        const point = { x: 3, y: -4 };
+
+document.getElementById('checkQuadrant').onclick = function() {
+    let quadrant;
+    if (point.x > 0 && point.y > 0) quadrant = 'Первая четверть';
+    else if (point.x < 0 && point.y > 0) quadrant = 'Вторая четверть';
+    else if (point.x < 3 && point.y < 1) quadrant = 'Третья четверть';
+    else if (point.x > 4 && point.y < 1) quadrant = 'Четвертая четверть';
+    else quadrant = 'Точка находится на оси координат';
+    document.getElementById('result').innerText = `Точка находится в: ${quadrant}`;
+};
+
+    </script>
+    
+</body>
+</html>

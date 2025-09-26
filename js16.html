@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подсчет гласных и согласных букв</title>
+    <link rel="stylesheet" href="glasnie.css">
+</head>
+<body>
+
+<h1>Подсчет гласных и согласных букв</h1>
+<input type="text" id="inputString" placeholder="Введите строку">
+<button id="countButton">Подсчитать</button>
+
+<div id="result"></div>
+
+      <script> 
+          document.getElementById("countButton").addEventListener("click", function() {
+    const inputString = document.getElementById("inputString").value;
+
+    const letterCounter = {
+        vowels: 0,
+        consonants: 0,
+        countLetters: function(str) {
+            const vowelsSet = new Set(['а', 'е', 'ё', 'и', 'о', 'у', 'ы', 'э', 'ю', 'я']);
+            const consonantsSet = new Set(['б', 'в', 'г', 'д', 'ж', 'з', 'й', 'к', 'л', 'м', 'н', 'п', 'р', 'с', 'т', 'ф', 'х', 'ц', 'ч', 'ш', 'щ']);
+
+            for (const char of str.toLowerCase()) {
+                if (vowelsSet.has(char)) {
+                    this.vowels++;
+                } else if (consonantsSet.has(char)) {
+                    this.consonants++;
+                }
+            }
+        }
+    };
+
+    letterCounter.countLetters(inputString);
+
+    document.getElementById("result").innerHTML = `Гласные: ${letterCounter.vowels}, Согласные: ${letterCounter.consonants}`;
+});
+
+      </script>
+    
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+       <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <title>Задача 1</title>
+    </head>
+    <body>
+       <h1>Задача 1 (Объявления)</h1>
+       <script>
+           function skierCircles() {
+               const speed1 = 18; 
+               const speed2 = 27; 
+               const time = 20 / 60; 
+               const distance1 = speed1 * time;
+               const distance2 = speed2 * time;
+    
+               const laps = distance2 / (distance1 + distance2);
+               return laps;
+           }
+           console.log(skierCircles());
+       </script>
+    </body>
+</html>
+   

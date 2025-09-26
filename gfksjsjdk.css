@@ -1,0 +1,37 @@
+body {
+    display: flex;
+    max-width: 1920px;
+    max-height: 1080px;
+}
+
+.header1 {
+    display: flex;
+    width: 0px;
+    height: 0px;
+    color: aqua;
+}
+
+.header2 {
+    width: 0px;
+    height: 0px;
+    color: brown;
+}
+
+.main {
+    display: flex;
+    width: 0px;
+    height: 0px;
+    justify-content: space-between;
+}
+
+.main_left {
+    width: 0px;
+    height: 0px;
+    color: blue;
+}
+
+.main_right {
+    width: 0px;
+    height: 0px;
+    color: yellow;
+}

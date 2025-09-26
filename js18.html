@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="js18.css">
+    <title>Обжарка котлет</title>
+</head>
+<body>
+    <h1>Расчет времени обжарки котлет</h1>
+    <input type="number" id="k" placeholder="Количество котлет на сковородке" />
+    <input type="number" id="m" placeholder="Время обжарки одной стороны (мин)" />
+    <input type="number" id="n" placeholder="Общее количество котлет" />
+    <button id="calculate">Рассчитать время</button>
+    <div id="result"></div>
+    
+    <script>
+        document.getElementById('calculate').onclick = function() {
+    const k = parseInt(document.getElementById('k').value);
+    const m = parseInt(document.getElementById('m').value);
+    const n = parseInt(document.getElementById('n').value);
+    
+    const totalSides = n * 2;
+    const fullBatches = Math.ceil(totalSides / k);
+    const totalTime = fullBatches * m;
+
+    document.getElementById('result').innerText = `Минимальное время: ${totalTime} минут`;
+};
+
+    </script>
+    
+</body>
+</html>

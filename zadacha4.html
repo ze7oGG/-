@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задача 4</title>
+</head>
+<body>
+    <h1>Задача 4 (Параметр)</h1>
+    <script>
+        function calculateDistanceDifference(busSpeed, carSpeed, time) {
+            const busDistance = busSpeed * time;
+            const carDistance = carSpeed * time;
+            const distanceDifference = carDistance - busDistance;
+            return distanceDifference;
+        }
+
+        const busSpeed = 70; 
+        const carSpeed = 95; 
+        const time = 4; 
+
+        const distance = calculateDistanceDifference(busSpeed, carSpeed, time);
+        console.log(`Автобус отстанет от легкового автомобиля на ${distance} километров через ${time} часов.`);
+    </script>
+</body>
+</html>

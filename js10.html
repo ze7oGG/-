@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сортировка массива объектов</title>
+    <link rel="stylesheet" href="js10.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Сортировка массива объектов</h1>
+        <button id="sortButton">Сортировать по имени</button>
+        <div id="objectList"></div>
+    </div>
+
+    <script>
+const objects = [
+    { name: "Алексей", age: 30 },
+    { name: "Мария", age: 25 },
+    { name: "Иван", age: 35 },
+    { name: "Екатерина", age: 28 }
+];
+
+const objectListDiv = document.getElementById('objectList');
+const sortButton = document.getElementById('sortButton');
+
+function displayObjects(arr) {
+    objectListDiv.innerHTML = ''; 
+    arr.forEach(obj => {
+        const objDiv = document.createElement('div');
+        objDiv.classList.add('object');
+        objDiv.textContent = `Имя: ${obj.name}, Возраст: ${obj.age}`;
+        objectListDiv.appendChild(objDiv);
+    });
+}
+
+function sortObjects() {
+    const sortedObjects = [...objects].sort((a, b) => a.name.localeCompare(b.name));
+    displayObjects(sortedObjects);
+}
+
+displayObjects(objects);
+
+sortButton.addEventListener('click', sortObjects);
+    </script>
+    
+</body>
+</html>

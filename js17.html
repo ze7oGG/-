@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="js17.css">
+    <title>Уникальные числовые свойства</title>
+</head>
+<body>
+    <div id="result"></div>
+    
+    <script>
+        const obj = {
+    a: 10,
+    b: 20,
+    c: 10,
+    d: 30,
+    e: 40,
+    f: 20
+};
+
+const uniqueValues = [...new Set(Object.values(obj))].filter(value => 
+    Object.values(obj).filter(v => v === value).length === 1
+);
+
+document.getElementById('result').innerText = `Уникальные числовые свойства: ${uniqueValues.join(', ')}`;
+
+    </script>
+    
+</body>
+</html>
